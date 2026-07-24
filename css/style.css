@@ -1,0 +1,461 @@
+/* --- 1. Global Styles & Reset --- */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Kanit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- 2. Navigation Menu (Flexbox Layout) --- */
+.navbar {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1abc9c;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    background-color: #1abc9c;
+    color: #fff;
+}
+
+/* --- 3. Main Content Layout --- */
+.main-content {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* --- 4. Page Specific Sections --- */
+
+/* Homepage Hero */
+.hero-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, rgba(52,73,94,0.92), rgba(44,62,80,0.92)), url('../images/bg-web.jpg') center/cover no-repeat;
+    color: #fff;
+    border-radius: 12px;
+    margin-top: 2rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-section h1 {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.hero-section p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+    display: inline-block;
+    background-color: #1abc9c;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #16a085;
+}
+
+/* About Section (Flexbox) */
+.about-section h1, .cv-section h1, .portfolio-section h1, .contact-section h1, .project-detail h1, .gallery-section h1 {
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #1abc9c;
+    padding-bottom: 0.5rem;
+}
+
+.about-container {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #1abc9c;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+}
+
+/* CV Section */
+.cv-block {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.cv-block h2 {
+    color: #1abc9c;
+    margin-bottom: 0.75rem;
+    font-size: 1.3rem;
+}
+
+.cv-block ul {
+    padding-left: 1.2rem;
+}
+
+.cv-block li {
+    list-style-type: disc;
+    margin-bottom: 0.5rem;
+}
+
+/* Portfolio Section (Grid Layout) */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.portfolio-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.portfolio-card h3 {
+    padding: 1rem 1rem 0.5rem 1rem;
+    color: #2c3e50;
+}
+
+.portfolio-card p {
+    padding: 0 1rem 1rem 1rem;
+    color: #666;
+    flex: 1;
+}
+
+.card-buttons {
+    display: flex;
+    border-top: 1px solid #eee;
+}
+
+.btn-view, .btn-download {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-view {
+    background-color: #f4f6f7;
+    color: #2c3e50;
+}
+
+.btn-view:hover {
+    background-color: #eaeded;
+}
+
+.btn-download {
+    background-color: #1abc9c;
+    color: #fff;
+}
+
+.btn-download:hover {
+    background-color: #16a085;
+}
+
+/* Contact Section (Form Styling) */
+.form-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1abc9c;
+}
+
+.btn-submit {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #1a252f;
+}
+
+/* Project Detail & Gallery */
+.project-detail {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.subtitle {
+    color: #7f8c8d;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+.btn-back {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #1abc9c;
+    font-weight: bold;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.gallery-img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- 4.5 Dynamic (ASP.NET / Guestbook) Elements --- */
+.server-info {
+    margin-top: 1.5rem;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+.greeting-box {
+    margin-top: 1rem;
+    background: #fff;
+    color: #2c3e50;
+    border-radius: 8px;
+    padding: 1rem;
+    font-weight: 600;
+    animation: fadeInUp 0.4s ease;
+}
+
+.alert-success {
+    background-color: #e8f8f5;
+    color: #16a085;
+    border: 1px solid #1abc9c;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    margin-top: 0.25rem;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #1abc9c;
+}
+
+.guestbook-section .form-container {
+    margin-bottom: 2rem;
+}
+
+.guestbook-list {
+    background: #fff;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.guestbook-list h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.guestbook-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.guestbook-item {
+    background: #f4f6f7;
+    border-left: 4px solid #1abc9c;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    color: #333;
+}
+
+/* --- 5. Footer --- */
+footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    margin-top: auto;
+    border-top: 3px solid #1abc9c;
+}
+
+/* --- 6. Responsive (Mobile) --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .hero-section {
+        padding: 3rem 1.25rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}

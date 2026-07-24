@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV / Resume | Personal Homepage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="Default.aspx" class="nav-logo">MyWebsite</a>
+            <ul class="nav-links">
+                <li><a href="Default.aspx">Home</a></li>
+                <li><a href="About.aspx">About</a></li>
+                <li><a href="cv.html" class="active">CV</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="Contact.aspx">Contact</a></li>
+                <li><a href="Guestbook.aspx">Guestbook</a></li>
+                <li><a href="hello.aspx">Hello</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="cv-section">
+            <h1>CV / Resume</h1>
+
+            <div class="cv-block">
+                <h2>ข้อมูลส่วนตัว</h2>
+                <p><strong>ชื่อ:</strong> ชินวัตร กิตต๊ะ</p>
+                <p><strong>ตำแหน่งที่สนใจ:</strong> Web Developer / Frontend Developer</p>
+            </div>
+
+            <div class="cv-block">
+                <h2>การศึกษา</h2>
+                <ul>
+                    <li>กำลังศึกษา ที่คณะเทคโนโลยีดิจิทัล สาขาวิศวกรรมคอมพิวเตอร์</li>
+                    <li>รายวิชาที่เกี่ยวข้อง: การพัฒนาซอฟต์แวร์ฝั่งหลัง, ระบบ Cloud, การจัดการเซิร์ฟเวอร์ (IIS)</li>
+                </ul>
+            </div>
+
+            <div class="cv-block">
+                <h2>ทักษะ (Skills)</h2>
+                <button type="button" class="btn" onclick="toggleSkills()">แสดง/ซ่อนรายละเอียดทักษะ</button>
+                <ul id="skillsList" style="display:none; margin-top:0.75rem;">
+                    <li>HTML5 / CSS3 (Flexbox, Grid)</li>
+                    <li>JavaScript พื้นฐาน</li>
+                    <li>ASP.NET (C#) เบื้องต้น - Server-side Scripting</li>
+                    <li>การติดตั้งเว็บเซิร์ฟเวอร์ด้วย IIS</li>
+                    <li>การ Deploy เว็บไซต์ขึ้น Cloud (GitHub Pages / Azure / Netlify)</li>
+                    <li>การทำงานร่วมกับเครื่องมือ AI ช่วยพัฒนาโค้ด</li>
+                </ul>
+            </div>
+
+            <div class="cv-block">
+                <h2>ประสบการณ์ / ผลงาน</h2>
+                <ul>
+                    <li>Homework 7 — ฝึกโครงสร้าง HTML5 พื้นฐาน (Semantic Tags)</li>
+                    <li>Homework 8 — พัฒนาเว็บไซต์ Personal Homepage แบบ Multi-page พร้อม Deploy บน IIS และ Cloud</li>
+                </ul>
+            </div>
+
+            <div class="cv-block">
+                <h2>ช่องทางติดต่อ</h2>
+                <ul>
+                    <li>Email: <a href="mailto:shinawat031@gmail.com" style="color:#1abc9c;">shinawat031@gmail.com</a></li>
+                    <li>ดูรายละเอียดเพิ่มเติมได้ที่หน้า <a href="Contact.aspx" style="color:#1abc9c;">Contact</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 เว็บไซต์ส่วนตัวเพื่อการศึกษา. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript: แสดง/ซ่อนรายละเอียดทักษะ
+        function toggleSkills() {
+            var list = document.getElementById("skillsList");
+            list.style.display = (list.style.display === "none" || list.style.display === "") ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผลงานการบ้าน | Personal Homepage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="Default.aspx" class="nav-logo">MyWebsite</a>
+            <ul class="nav-links">
+                <li><a href="Default.aspx">Home</a></li>
+                <li><a href="About.aspx">About</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="Contact.aspx">Contact</a></li>
+                <li><a href="Guestbook.aspx">Guestbook</a></li>
+                <li><a href="hello.aspx">Hello</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="portfolio-section">
+            <h1>ผลงานการบ้าน (Portfolio)</h1>
+            <p class="subtitle">รวบรวมชิ้นงานที่ได้เรียนรู้และพัฒนาในรายวิชานี้ — เพิ่มการ์ดใหม่ได้เรื่อยๆ ทุกครั้งที่มีการบ้านเข้ามา</p>
+
+            <div class="portfolio-grid">
+
+                <article class="portfolio-card">
+                    <img src="images/project1.jpg" alt="ผลงาน Homework 7" class="portfolio-img">
+                    <h3>Homework 7 - Basic HTML</h3>
+                    <p>ฝึกเขียนโครงสร้าง HTML5 พื้นฐาน เช่น header, nav, main, footer ตามหลัก Semantic Web</p>
+                    <div class="card-buttons">
+                        <a href="project1.html" class="btn-view">View</a>
+                        <a href="project1.html" class="btn-download" download>Download</a>
+                    </div>
+                </article>
+
+                <article class="portfolio-card">
+                    <img src="images/project2.jpg" alt="ผลงาน Homework 8" class="portfolio-img">
+                    <h3>Homework 8 - IIS &amp; Cloud Deployment</h3>
+                    <p>พัฒนาเว็บไซต์ Personal Homepage แบบ Multi-page พร้อม Deploy ด้วย IIS และ Cloud Service</p>
+                    <div class="card-buttons">
+                        <a href="project2.html" class="btn-view">View</a>
+                        <a href="project2.html" class="btn-download" download>Download</a>
+                    </div>
+                </article>
+
+                <!-- เพิ่มการบ้านชิ้นถัดไปได้โดย copy .portfolio-card ด้านบนไปวางต่อท้ายตรงนี้ -->
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 เว็บไซต์ส่วนตัวเพื่อการศึกษา. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript: alert แจ้งเตือนก่อนดาวน์โหลดไฟล์ผลงาน
+        var downloadLinks = document.querySelectorAll(".btn-download");
+        downloadLinks.forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                alert("กำลังดาวน์โหลดไฟล์ผลงาน ขอบคุณที่เข้าชมนะครับ!");
+            });
+        });
+    </script>
+
+</body>
+</html>
